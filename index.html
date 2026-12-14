@@ -1,131 +1,1519 @@
-# Hanwha Systems Presentation Design System (`design.md`)
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>한화시스템 신규사업 발굴 및 진출 전략 통합 인포그래픽</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Inter & JetBrains Mono & Pretendard 폰트 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
 
-> **Reference:** [한화시스템 공식 웹사이트](https://www.hanwhasystems.com/kr/index.do)  
-> **Brand Core Message:** *CONNECT TO THE FUTURE* — 초지능·초융합·초연결 기술로 인류를 더 풍요롭고 안전하게
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            ch: {
+              yellow: '#faff69',
+              yellowActive: '#e6eb52',
+              yellowDisabled: '#3a3a1f',
+              canvas: '#0a0a0a',
+              soft: '#121212',
+              card: '#1a1a1a',
+              elevated: '#242424',
+              hairline: '#2a2a2a',
+              hairlineStrong: '#3a3a3a',
+              body: '#cccccc',
+              bodyStrong: '#e6e6e6',
+              muted: '#888888',
+              mutedSoft: '#5a5a5a',
+              emerald: '#22c55e',
+              rose: '#ef4444',
+              blue: '#3b82f6',
+              amber: '#f59e0b',
+            }
+          }
+        }
+      }
+    }
+  </script>
 
----
+  <style>
+    body {
+      font-family: 'Inter', 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #0a0a0a;
+      color: #ffffff;
+    }
 
-## 1. 디자인 콘셉트 & 무드 (Design Concept & Mood)
+    .display-tight {
+      letter-spacing: -0.03em;
+    }
 
-한화시스템의 브랜드 아이덴티티는 **첨단 디지털 방산(Defense)**과 **미래형 IT 기술(ICT)**의 융합을 상징합니다. 프레젠테이션은 무게감 있고 신뢰감을 주는 **딥 네이비/다크 슬레이트 톤**과 정제된 **화이트 배경**을 교차 배치하고, 한화그룹의 시그니처 컬러인 **Hanwha Orange**를 에너지 넘치는 포인트 컬러로 사용하여 하이테크 및 우주·항공 기업의 비전을 시각화합니다.
+    /* 신뢰도 태그 배지 (다크 서피스 기반) */
+    .badge-fact {
+      background-color: #1a1a1a;
+      color: #3b82f6;
+      border: 1px solid #2a2a2a;
+    }
+    .badge-analysis {
+      background-color: #1a1a1a;
+      color: #faff69;
+      border: 1px solid #3a3a1f;
+    }
+    .badge-assumption {
+      background-color: #1a1a1a;
+      color: #f59e0b;
+      border: 1px solid #2a2a2a;
+    }
+    .badge-unverified {
+      background-color: #1a1a1a;
+      color: #888888;
+      border: 1px solid #2a2a2a;
+    }
 
-* **키워드:** Hyper-Intelligence (초지능), Hyper-Convergence (초융합), Hyper-Connectivity (초연결), Precision (정밀함), Trust (신뢰)
-* **비주얼 모티프:**
-  * **트라이서클 (Tri-Circle):** 끊임없는 변화와 혁신을 통해 우주 속으로 무한 진화·팽창하는 세 개의 원 (로고 및 장표 코너 그래픽 요소로 활용)
-  * **네트워크 그리드 & 궤도 라인 (Orbit & Grid Lines):** 위성 궤도, 레이다 파형, 데이터 연결망을 형상화한 얇은 기하학적 선형 그래픽 (`0.5pt ~ 1pt`)
+    /* 슬라이더 커스텀 (Electric Yellow) */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #2a2a2a;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 18px;
+      width: 18px;
+      border-radius: 50%;
+      background: #faff69;
+      border: 2px solid #0a0a0a;
+      margin-top: -6px;
+    }
 
----
+    @media print {
+      nav, .no-print { display: none !important; }
+      body { background: #0a0a0a !important; color: #ffffff !important; }
+      section { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-ch-yellow selection:text-ch-canvas">
 
-## 2. 컬러 팔레트 (Color Palette)
+  <!-- 상단 고정 네비게이션 바 (top-nav: 64px, #0a0a0a) -->
+  <nav class="sticky top-0 z-50 bg-ch-canvas/95 backdrop-blur-md border-b border-ch-hairline text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center gap-3">
+          <div class="w-8 h-8 rounded-[8px] bg-ch-yellow flex items-center justify-center font-bold text-ch-canvas text-sm font-mono">
+            HS
+          </div>
+          <div>
+            <span class="font-bold text-sm sm:text-base tracking-tight block leading-none text-white">한화시스템 신규사업 전략 리포트</span>
+            <span class="text-[11px] text-ch-muted font-mono">2026.12.14 · HANWHA DIGITAL TWIN</span>
+          </div>
+        </div>
 
-### 2.1 Primary & Brand Colors
-| 역할 (Role) | 컬러명 (Name) | HEX | RGB | 사용 용도 (Usage) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Brand Accent** | **Hanwha Orange 100%** | `#F37321` | `243, 115, 33` | 핵심 키워드 강조, CTA, 차트 주요 지표, 구분선 포인트 |
-| **Brand Accent Light** | **Hanwha Orange 70%** | `#F89B6C` | `248, 155, 108` | 보조 하이라이트, 그라데이션 중간 톤 |
-| **Deep Space Navy** | **Midnight Navy** | `#0A1628` | `10, 22, 40` | 표지(Cover), 섹션 간지(Divider), 다크 테마 슬라이드 배경 |
-| **Tech Slate** | **Defense Dark Blue** | `#132644` | `19, 38, 68` | 다크 슬라이드 내 카드 배경, 표 헤더 |
+        <div class="hidden lg:flex items-center space-x-1 text-[14px] font-medium text-ch-body">
+          <a href="#sec-summary" class="px-3 py-2 rounded-[8px] hover:bg-ch-card hover:text-white transition">01 요약</a>
+          <a href="#sec-finance" class="px-3 py-2 rounded-[8px] hover:bg-ch-card hover:text-white transition">02 재무·현황</a>
+          <a href="#sec-framework" class="px-3 py-2 rounded-[8px] hover:bg-ch-card hover:text-white transition">03 전략분석</a>
+          <a href="#sec-evaluation" class="px-3 py-2 rounded-[8px] hover:bg-ch-card hover:text-white transition">04 후보평가</a>
+          <a href="#sec-platform" class="px-3 py-2 rounded-[8px] hover:bg-ch-card hover:text-white transition">05 아키텍처</a>
+          <a href="#sec-roadmap" class="px-3 py-2 rounded-[8px] hover:bg-ch-card hover:text-white transition">06 수익·로드맵</a>
+          <a href="#sec-interview" class="px-3 py-2 rounded-[8px] hover:bg-ch-card hover:text-white transition">07 검증·면접</a>
+        </div>
 
-### 2.2 Neutral & Surface Colors
-| 역할 (Role) | 컬러명 (Name) | HEX | RGB | 사용 용도 (Usage) |
-| :--- | :--- | :--- | :--- | :--- |
-| **Main Canvas** | **Pure White** | `#FFFFFF` | `255, 255, 255` | 본문 슬라이드 기본 배경 |
-| **Sub Surface** | **Cool Light Gray** | `#F4F6F9` | `244, 246, 249` | 콘텐츠 박스, 비교 영역, 다이어그램 배경 |
-| **Border / Divider** | **Steel Gray** | `#D8E0E9` | `216, 224, 233` | 카드 테두리, 표 그리드 선 |
-| **Primary Text** | **Carbon Black** | `#111827` | `17, 24, 39` | 라이트 배경 위 제목 및 핵심 본문 |
-| **Secondary Text** | **Muted Slate** | `#4B5563` | `75, 85, 99` | 부제목, 캡션, 보조 설명 텍스트 |
+        <div class="flex items-center gap-2">
+          <button onclick="window.print()" class="no-print inline-flex items-center gap-1.5 px-4 h-10 rounded-[8px] bg-ch-yellow hover:bg-ch-yellowActive text-[14px] font-semibold text-ch-canvas transition">
+            <span>인쇄 / PDF</span>
+          </button>
+          <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-[8px] bg-ch-card text-white">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
 
-### 2.3 Business Domain Accent (사업영역 구분용)
-* **Defense (방산 부문):** `#F37321` (Hanwha Orange) & `#1E3A8A` (Deep Tactical Blue)
-* **ICT (ICT 부문):** `#0284C7` (Digital Cyan Blue) & `#0D9488` (Future Teal)
-* **ESG / Sustainability:** `#16A34A` (Eco Green — Environmental 파트 한정 사용)
+    <div id="mobile-menu" class="hidden lg:hidden bg-ch-card border-t border-ch-hairline px-4 py-3 space-y-1 text-sm">
+      <a href="#sec-summary" class="block px-3 py-2 rounded-[8px] hover:bg-ch-elevated text-white">01. 경영진 요약</a>
+      <a href="#sec-finance" class="block px-3 py-2 rounded-[8px] hover:bg-ch-elevated text-white">02. 기업 현황 및 재무</a>
+      <a href="#sec-framework" class="block px-3 py-2 rounded-[8px] hover:bg-ch-elevated text-white">03. 전략 프레임워크 (3C·PEST·SWOT·VRIO)</a>
+      <a href="#sec-evaluation" class="block px-3 py-2 rounded-[8px] hover:bg-ch-elevated text-white">04. 신규사업 후보 5종 가중평가</a>
+      <a href="#sec-platform" class="block px-3 py-2 rounded-[8px] hover:bg-ch-elevated text-white">05. 플랫폼 아키텍처 & BMC</a>
+      <a href="#sec-roadmap" class="block px-3 py-2 rounded-[8px] hover:bg-ch-elevated text-white">06. 수익성 시뮬레이터 & 4단계 로드맵</a>
+      <a href="#sec-interview" class="block px-3 py-2 rounded-[8px] hover:bg-ch-elevated text-white">07. 리스크·KPI · 직무연계 · 체크리스트</a>
+    </div>
+  </nav>
 
----
+  <!-- 근거 신뢰도 범례 스트립 -->
+  <div class="bg-ch-soft border-b border-ch-hairline text-xs py-2.5 px-4">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 text-ch-muted">
+        <span class="px-2.5 py-0.5 rounded-full bg-ch-yellow text-ch-canvas font-semibold text-[11px] tracking-wider uppercase">INDEPENDENT PROPOSAL</span>
+        <span>첨부 기업 조사 보고서 2종 통합 · 회사 공식 사업계획 아님</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium badge-fact">[사실] 첨부자료</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium badge-analysis">[분석] 전략판단</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium badge-assumption">[가정] 시나리오</span>
+        <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium badge-unverified">[미확인] 검증대상</span>
+      </div>
+    </div>
+  </div>
 
-## 3. 타이포그래피 (Typography)
+  <!-- 1. 히어로 & 경영진 요약 (hero-band: 7/5 Grid, Near-Pure Black Canvas) -->
+  <header id="sec-summary" class="bg-ch-canvas text-white py-16 lg:py-24 px-4 sm:px-6 lg:px-8 border-b border-ch-hairline">
+    <div class="max-w-7xl mx-auto">
+      <div class="flex flex-wrap items-center gap-2 mb-6">
+        <span class="px-3 py-1 rounded-full bg-ch-yellow text-ch-canvas text-[12px] font-semibold tracking-[1.5px] uppercase">
+          PRIORITY CANDIDATE · 89 / 100
+        </span>
+        <span class="px-3 py-1 rounded-full bg-ch-card text-ch-body text-[13px] font-medium border border-ch-hairline">
+          [분석] 연관 다각화 · 공통 플랫폼 제품화
+        </span>
+      </div>
 
-가독성과 현대적인 테크 감각을 위해 고딕 계열의 산세리프(Sans-serif) 서체를 사용합니다.
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- 좌측 7컬럼: 디스플레이 헤드라인 & 3단계 가치 스텝 -->
+        <div class="lg:col-span-7 space-y-6">
+          <h1 class="text-4xl sm:text-5xl lg:text-[64px] font-bold leading-[1.06] display-tight text-white">
+            AI 기반 국방·산업<br />
+            <span class="text-ch-yellow">디지털트윈 통합 플랫폼</span>
+          </h1>
+          <p class="text-ch-body text-base sm:text-[18px] leading-[1.55]">
+            가칭 <strong class="text-white font-semibold">Hanwha Digital Twin Platform</strong> — 기존 방산전자·ICT·AI 역량을 결합하여 생산 최적화, 비전투 장비 검증, 예지정비를 표준 모듈로 제공하고 구축비와 반복형 서비스 매출을 확보하는 연관 다각화 전략입니다.
+          </p>
 
-* **국문 추천 서체:** `Pretendard` (우선 권장) 또는 `Noto Sans KR`, `맑은 고딕`
-* **영문/숫자 추천 서체:** `Pretendard` 또는 `Inter`, `Montserrat` (영문 타이틀 강조 시)
+          <!-- 핵심 인라인 스탯 콜아웃 (hero-stat-card: 노란색 대형 숫자) -->
+          <div class="grid grid-cols-3 gap-4 pt-2 pb-2 border-y border-ch-hairline">
+            <div>
+              <div class="text-3xl sm:text-[48px] font-bold leading-none display-tight text-ch-yellow">89<span class="text-xl text-ch-muted font-normal">/100</span></div>
+              <div class="text-[13px] text-ch-muted mt-2">후보군 종합 환산 1위</div>
+            </div>
+            <div>
+              <div class="text-3xl sm:text-[48px] font-bold leading-none display-tight text-ch-yellow">75.7%</div>
+              <div class="text-[13px] text-ch-muted mt-2">방산 매출 편중 완화 필요</div>
+            </div>
+            <div>
+              <div class="text-3xl sm:text-[48px] font-bold leading-none display-tight text-ch-yellow">120억</div>
+              <div class="text-[13px] text-ch-muted mt-2">기준안 첫해 매출 가정</div>
+            </div>
+          </div>
 
-### 타이포그래피 위계 (Slide Scale: 16:9 / 1920×1080px 기준)
-| 레벨 (Level) | 용도 (Role) | 크기 (Size) | 굵기 (Weight) | 행간 (Line Height) | 자간 (Tracking) |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Hero Title** | 표지 메인 타이틀 | `44pt ~ 52pt` | Bold (700) | 1.2 | `-0.02em` |
-| **Section Title** | 간지(Divider) 타이틀 | `36pt ~ 40pt` | Bold (700) | 1.25 | `-0.02em` |
-| **Slide Header** | 슬라이드 상단 대제목 | `24pt ~ 28pt` | Bold (700) | 1.3 | `-0.01em` |
-| **Action Title** | 상단 핵심 메시지 요약 | `14pt ~ 16pt` | Medium (500) | 1.4 | `0` |
-| **Card Title** | 본문 박스/카드 소제목 | `16pt ~ 18pt` | SemiBold (600) | 1.35 | `-0.01em` |
-| **Body Text** | 일반 본문 및 불릿 텍스트 | `12pt ~ 14pt` | Regular (400) | 1.5 | `0` |
-| **Caption / Label**| 출처, 각주, 페이지 번호 | `9pt ~ 10pt` | Regular (400) | 1.4 | `0.02em` |
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="bg-ch-card border border-ch-hairline rounded-[12px] p-5">
+              <div class="text-ch-yellow font-mono text-xs font-semibold mb-1.5">01 / SYNERGY</div>
+              <div class="font-semibold text-[16px] text-white">방산전자 + ICT + AI</div>
+              <p class="text-[14px] text-ch-body mt-1 leading-snug">센서·체계통합과 ERP/MES·PBL 경험의 결합</p>
+            </div>
+            <div class="bg-ch-card border border-ch-hairline rounded-[12px] p-5">
+              <div class="text-ch-yellow font-mono text-xs font-semibold mb-1.5">02 / PRODUCTIZE</div>
+              <div class="font-semibold text-[16px] text-white">공통 모듈 제품화</div>
+              <p class="text-[14px] text-ch-body mt-1 leading-snug">SI 프로젝트 방식에서 표준 플랫폼 전환</p>
+            </div>
+            <div class="bg-ch-card border border-ch-hairline rounded-[12px] p-5">
+              <div class="text-ch-yellow font-mono text-xs font-semibold mb-1.5">03 / RECURRING</div>
+              <div class="font-semibold text-[16px] text-white">반복형 수익 모델</div>
+              <p class="text-[14px] text-ch-body mt-1 leading-snug">구축비 + 라이선스 + 구독 + 운영지원</p>
+            </div>
+          </div>
+        </div>
 
----
+        <!-- 우측 5컬럼: 코드 윈도우 스타일 우선순위 카드 (code-window-card) -->
+        <div class="lg:col-span-5 bg-ch-card border border-ch-hairline rounded-[12px] p-6">
+          <div class="flex items-center justify-between pb-4 mb-4 border-b border-ch-hairline">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-ch-rose"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-ch-amber"></span>
+              <span class="w-2.5 h-2.5 rounded-full bg-ch-emerald"></span>
+              <span class="font-mono text-xs text-ch-muted ml-2">candidate_ranking.sql</span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium badge-assumption">[가정] 배점</span>
+          </div>
 
-## 4. 레이아웃 & 그리드 시스템 (Layout & Grid)
+          <div class="space-y-2.5 font-mono text-xs">
+            <!-- 1위: Yellow 강조 카드 -->
+            <div class="flex items-center justify-between p-3.5 rounded-[8px] bg-ch-yellow text-ch-canvas font-bold">
+              <div>
+                <span class="text-[11px] uppercase tracking-wider block opacity-75">RANK 01 · PRIORITY</span>
+                <span class="font-sans text-[15px] font-bold">디지털트윈 통합 플랫폼</span>
+              </div>
+              <span class="text-xl font-bold">89.0</span>
+            </div>
 
-* **슬라이드 규격:** 와이드스크린 `16:9` (`33.867cm × 19.05cm` / `1920 × 1080 px`)
-* **안전 여백 (Safe Margin):** 상하좌우 최소 `1.5cm` (`80px`) 확보
-* **그리드 구조:** `12-Column Grid` (컬럼 간격 Gutter: `24px`)
-  * 2단 분할: `6 + 6` (방산 vs ICT 비교, As-Is vs To-Be)
-  * 3단 분할: `4 + 4 + 4` (ESG 3대 영역, 3대 핵심 가치)
-  * 4단 분할: `3 + 3 + 3 + 3` (주요 KPI 지표, 4대 핵심 전략)
+            <!-- 2위 -->
+            <div class="flex items-center justify-between p-3.5 rounded-[8px] bg-ch-elevated border border-ch-hairline text-white">
+              <div>
+                <span class="text-[11px] text-ch-muted block">RANK 02 · PARALLEL CHECK</span>
+                <span class="font-sans text-[14px] font-semibold">예지정비 (PdM) 솔루션</span>
+              </div>
+              <span class="text-base font-bold text-ch-yellow">87.0</span>
+            </div>
 
----
+            <!-- 3위 -->
+            <div class="flex items-center justify-between p-3 rounded-[8px] bg-ch-canvas border border-ch-hairline text-ch-body">
+              <div>
+                <span class="text-[11px] text-ch-muted block">RANK 03</span>
+                <span class="font-sans text-[14px]">위성 데이터 서비스</span>
+              </div>
+              <span class="text-sm font-semibold text-white">80.0</span>
+            </div>
 
-## 5. 슬라이드 마스터 유형 (Slide Templates)
+            <!-- 4위 -->
+            <div class="flex items-center justify-between p-3 rounded-[8px] bg-ch-canvas border border-ch-hairline text-ch-body">
+              <div>
+                <span class="text-[11px] text-ch-muted block">RANK 04</span>
+                <span class="font-sans text-[14px]">핵심시설 안전관리</span>
+              </div>
+              <span class="text-sm font-semibold text-white">73.0</span>
+            </div>
 
-### Type A. 표지 슬라이드 (Cover Slide)
-* **배경:** `#0A1628` (Midnight Navy) 배경 위에 우주 위성 궤도 또는 지구 야경·데이터 네트워크 이미지를 어둡게 오버레이(투명도 40~50%) 처리.
-* **구성:**
-  * 좌측 상단: 한화시스템 화이트/오렌지 CI 로고
-  * 좌측 중앙: 영문 태그라인 (`CONNECT TO THE FUTURE` — `#F37321`, `14pt`, Bold, 자간 넓게)
-  * 좌측 메인: 프레젠테이션 제목 (`#FFFFFF`, `48pt`, Bold) 및 부제 (`#CBD5E1`, `18pt`)
-  * 우측/하단: 발표 일자, 발표 부서/발표자 정보
+            <!-- 5위 -->
+            <div class="flex items-center justify-between p-3 rounded-[8px] bg-ch-canvas border border-ch-hairline text-ch-body">
+              <div>
+                <span class="text-[11px] text-ch-muted block">RANK 05</span>
+                <span class="font-sans text-[14px]">국방 보안 클라우드</span>
+              </div>
+              <span class="text-sm font-semibold text-white">72.0</span>
+            </div>
+          </div>
 
-### Type B. 섹션 간지 슬라이드 (Section Divider)
-* **배경:** `#0A1628` 또는 `#132644` 다크 블루 배경
-* **구성:**
-  * 대형 섹션 번호 (`01`, `02`, `03` — `#F37321`, `60pt`, Bold)
-  * 섹션 타이틀 (`#FFFFFF`, `36pt`, Bold)
-  * 하단 얇은 오렌지 포인트 바 (`width: 60px`, `height: 4px`, `#F37321`)와 1줄 요약 설명
+          <p class="mt-4 pt-3 border-t border-ch-hairline text-[12px] text-ch-muted leading-relaxed">
+            * 초기에는 방산 제조공정 및 설비 운영에 집중하고 유료 실증(PoC) 후 외부 시장으로 확대 권고.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
 
-### Type C. 본문 기본형 (Standard Content Slide)
-* **배경:** `#FFFFFF` (Pure White)
-* **헤더 영역 (상단 18%):**
-  * 카테고리 태그 (`DEFENSE` / `ICT` / `ESG` — `#F37321`, `11pt`, Bold)
-  * 슬라이드 제목 (`#111827`, `26pt`, Bold)
-  * 핵심 메시지(Action Title): 제목 아래 1~2줄 요약 (`#4B5563`, `14pt`)
-* **바디 영역 (중앙 74%):** 카드형 레이아웃(`#F4F6F9` 배경, 라운드 코너 `8px`) 또는 인포그래픽 배치
-* **푸터 영역 (하단 8%):** 좌측 `Hanwha Systems` 워드마크/카피라이트, 우측 페이지 번호 (`#9CA3AF`, `10pt`)
+  <!-- 메인 콘텐츠 (96px 섹션 리듬) -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 space-y-24">
 
-### Type D. 사업영역 듀얼 비교형 (Defense & ICT Synergy)
-* **목적:** 한화시스템의 양대 축인 **Defense**와 **ICT**의 시너지 및 포트폴리오 설명
-* **구성:**
-  * 좌측 카드 (Defense): 딥 네이비(`#0A1628`) 헤더 + 우주·항공, 감시·정찰, 지휘통제·통신·사이버, 해양시스템, 지상, 통합체계지원 키워드 배치
-  * 우측 카드 (ICT): 화이트/쿨그레이(`#F4F6F9`) 카드 + 컨설팅, 솔루션, Tech(AI·클라우드·디지털트윈) 키워드 배치
-  * 중앙 연결 아이콘: 두 영역을 잇는 `#F37321` 오렌지 시너지(융합) 브릿지 그래픽
+    <!-- 2. 기업 현황 및 재무 하이라이트 -->
+    <section id="sec-finance" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-ch-hairline pb-6">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="font-mono text-xs font-semibold tracking-[1.5px] text-ch-yellow uppercase">SECTION 02 · FINANCIALS</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium badge-fact">[사실] 자료 A·B</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium badge-unverified">[미확인] 2026 원공시 대조</span>
+          </div>
+          <h2 class="text-3xl sm:text-[40px] font-bold leading-[1.15] display-tight text-white">기업 현황 및 재무 하이라이트</h2>
+        </div>
+        <p class="text-[14px] text-ch-muted max-w-md">
+          방산 본업의 가파른 이익 성장과 8.86조원 수주잔고를 보유하나, 방산(75.7%)과 주요 고객 2곳(36.3%) 집중도 완화가 핵심 과제입니다.
+        </p>
+      </div>
 
----
+      <!-- 4대 핵심 재무 지표 (stat-callout: 노란색 대형 숫자) -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline">
+          <div class="text-[13px] font-medium text-ch-muted mb-2">2026년 1~9월 계속영업 매출</div>
+          <div class="text-4xl sm:text-[44px] font-bold leading-none display-tight text-ch-yellow">23,637<span class="text-base text-white font-semibold ml-1">억원</span></div>
+          <div class="mt-3 flex items-center gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded bg-ch-elevated text-ch-emerald font-mono font-semibold">+29.0% YoY</span>
+            <span class="text-ch-body">영업이익 3,024억 (+64.7%)</span>
+          </div>
+        </div>
 
-## 6. 데이터 시각화 & 아이콘 스타일 (Data Viz & Iconography)
+        <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline">
+          <div class="text-[13px] font-medium text-ch-muted mb-2">2025년 계속영업 재표시</div>
+          <div class="text-4xl sm:text-[44px] font-bold leading-none display-tight text-ch-yellow">30,987<span class="text-base text-white font-semibold ml-1">억원</span></div>
+          <div class="mt-3 text-xs text-ch-body">
+            영업이익 <strong class="text-white">2,754억원</strong> · 연결(조선포함) 36,642억
+          </div>
+        </div>
 
-* **차트 & 그래프:**
-  * 불필요한 3D 효과 및 그림자 제거 (Flat & Clean 스타일).
-  * 강조할 데이터 막대/선만 `#F37321` (Hanwha Orange)을 사용하고, 나머지 비교군은 `#CBD5E1` 또는 `#132644`로 통일하여 시선 집중 유도.
-  * 핵심 KPI 수치는 `36pt ~ 44pt` Bold로 크게 부각하고 단위는 `14pt`로 작게 표기.
-* **아이콘 스타일:**
-  * 균일한 선 두께(`1.5px ~ 2px`)의 **라인 아이콘(Outline Icon)** 사용.
-  * 다크 배경에서는 화이트(`#FFFFFF`) 라인 + 오렌지(`#F37321`) 포인트 컬러 투톤 조합 권장.
+        <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline">
+          <div class="text-[13px] font-medium text-ch-muted mb-2">방산·ICT 수주잔고 (26.09말)</div>
+          <div class="text-4xl sm:text-[44px] font-bold leading-none display-tight text-ch-yellow">88,653<span class="text-base text-white font-semibold ml-1">억원</span></div>
+          <div class="mt-3 flex items-center gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded bg-ch-elevated text-ch-yellow font-mono font-semibold">방산 94.7%</span>
+            <span class="text-ch-muted">25말 96,513억</span>
+          </div>
+        </div>
 
----
+        <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline">
+          <div class="text-[13px] font-medium text-ch-muted mb-2">2025년 R&D 투자 (보조금 전)</div>
+          <div class="text-4xl sm:text-[44px] font-bold leading-none display-tight text-ch-yellow">6,978<span class="text-base text-white font-semibold ml-1">억원</span></div>
+          <div class="mt-3 flex items-center gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded bg-ch-elevated text-white font-mono font-semibold">매출대비 19.04%</span>
+            <span class="text-ch-muted">고집약 기술투자</span>
+          </div>
+        </div>
+      </div>
 
-## 7. 콘텐츠 작성 가이드 (Content & Copywriting Rules)
+      <!-- 차트 3종 (다크 서피스 카드 내 시각화) -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-semibold text-[18px] text-white">사업부문 매출 비중</h3>
+              <span class="font-mono text-xs text-ch-muted">2026.1~9</span>
+            </div>
+            <p class="text-[13px] text-ch-muted mb-4">방산 75.7% vs ICT 24.2% 구조</p>
+          </div>
+          <div class="relative h-52 w-full">
+            <canvas id="chartSegment"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-ch-hairline grid grid-cols-2 gap-2 text-center text-xs font-mono">
+            <div class="p-2 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <span class="text-ch-muted block">DEFENSE</span>
+              <span class="font-bold text-ch-yellow text-sm">75.7%</span>
+            </div>
+            <div class="p-2 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <span class="text-ch-muted block">ICT</span>
+              <span class="font-bold text-white text-sm">24.2%</span>
+            </div>
+          </div>
+        </div>
 
-1. **슬로건 및 핵심 키워드 활용:**
-   * 초지능(AI/빅데이터), 초융합(방산+ICT 시너지), 초연결(위성통신/네트워크) 키워드를 적극 활용합니다.
-2. **명확한 구조화 (3의 법칙):**
-   * 한 슬라이드 내 핵심 메시지나 카드는 최대 **3~4개**를 넘지 않도록 구성합니다.
-   * 문장형 나열을 지양하고 **[헤드라인 키워드 + 1~2줄 요약 설명]** 구조를 유지합니다.
-3. **여백의 미:**
-   * 슬라이드 전체 면적의 최소 **25~30%**는 여백(Whitespace)으로 남겨 시각적 피로도를 낮추고 프리미엄 B2B·국방 기업 이미지를 유지합니다.
+        <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-semibold text-[18px] text-white">주요 고객 2곳 집중도</h3>
+              <span class="font-mono text-xs text-ch-rose">+8.47%p ↑</span>
+            </div>
+            <p class="text-[13px] text-ch-muted mb-4">27.83% → 36.30% 상승 (고객 다변화 시급)</p>
+          </div>
+          <div class="relative h-52 w-full">
+            <canvas id="chartCustomer"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-ch-hairline flex items-center justify-between text-xs font-mono">
+            <span class="text-ch-muted">YoY 전: 27.83%</span>
+            <span class="text-ch-yellow font-bold">2026 1~9월: 36.30%</span>
+          </div>
+        </div>
+
+        <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <h3 class="font-semibold text-[18px] text-white">방산+ICT 수주잔고 추이</h3>
+              <span class="font-mono text-xs text-ch-muted">단위: 억원</span>
+            </div>
+            <p class="text-[13px] text-ch-muted mb-4">잔고 감소만으로 경쟁력 악화 단정 불가</p>
+          </div>
+          <div class="relative h-52 w-full">
+            <canvas id="chartBacklog"></canvas>
+          </div>
+          <div class="mt-4 pt-3 border-t border-ch-hairline text-[12px] text-ch-muted">
+            2025 영업이익: 방산 약 2,292억 · ICT 약 508억 · 기타 약 -1,601억
+          </div>
+        </div>
+      </div>
+
+      <!-- 주요 계약 및 투자 이슈 5개 그리드 -->
+      <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+          <h3 class="font-bold text-[18px] text-white">핵심 포트폴리오 및 최근 주요 계약·이슈</h3>
+          <span class="font-mono text-xs text-ch-yellow">AESA/MFR · EO/IR · C4I/TICN · CMS · SAR · ERP/MES</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
+          <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+            <span class="font-mono text-[11px] text-ch-yellow font-semibold">2025 INFRA</span>
+            <h4 class="font-semibold text-[15px] text-white mt-1 mb-1.5">구미 신사업장·제주우주센터</h4>
+            <p class="text-ch-body leading-relaxed">생산 인프라 준공 완료 (생산능력과 실제 가동률은 별개 검증)</p>
+          </div>
+
+          <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+            <span class="font-mono text-[11px] text-ch-emerald font-semibold">2026.03 PBL</span>
+            <h4 class="font-semibold text-[15px] text-white mt-1 mb-1.5">수상함·군위성 PBL 수주</h4>
+            <p class="text-ch-body leading-relaxed">수상함 전투체계 <strong>1,824억</strong>, 군위성통신 <strong>866억</strong> → 후속지원 역량</p>
+          </div>
+
+          <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+            <span class="font-mono text-[11px] text-ch-muted font-semibold">2026.04 AMEND</span>
+            <h4 class="font-semibold text-[15px] text-white mt-1 mb-1.5">천궁-II 계약 정정 1.11조</h4>
+            <p class="text-ch-body leading-relaxed">2022년 계약의 정정 공시(약 1조 1,157억)로 신규 수주 아님</p>
+          </div>
+
+          <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+            <span class="font-mono text-[11px] text-ch-yellow font-semibold">2026.12 SPACE/AI</span>
+            <h4 class="font-semibold text-[15px] text-white mt-1 mb-1.5">SAR 군집위성 & 국방 AI</h4>
+            <p class="text-ch-body leading-relaxed">SAR 군집위성 약 <strong>3,349.7억</strong>(~2031년) 및 국방 AI 수주 발표</p>
+          </div>
+
+          <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+            <span class="font-mono text-[11px] text-ch-rose font-semibold">CAPITAL & RISK</span>
+            <h4 class="font-semibold text-[15px] text-white mt-1 mb-1.5">유동화·투자 손상 유의</h4>
+            <p class="text-ch-body leading-relaxed">한화오션 유동화 3조 834억(PRS 잔존), 필리조선소(27.02 예정), OVERAIR·Phasor 0원</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 전략 프레임워크 (3C · PEST · SWOT/TOWS · VRIO/Ansoff) -->
+    <section id="sec-framework" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-ch-hairline pb-6">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="font-mono text-xs font-semibold tracking-[1.5px] text-ch-yellow uppercase">SECTION 03 · STRATEGY</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium badge-analysis">[분석] 프레임워크</span>
+          </div>
+          <h2 class="text-3xl sm:text-[40px] font-bold leading-[1.15] display-tight text-white">거시·산업·역량 통합 전략 분석</h2>
+        </div>
+
+        <!-- category-tab 스타일 필터 -->
+        <div class="no-print inline-flex rounded-[8px] bg-ch-soft p-1 border border-ch-hairline text-[14px] font-medium">
+          <button onclick="switchFrameworkTab('all')" id="tab-all" class="fw-tab px-3.5 py-2 rounded-[8px] bg-ch-card text-white transition">전체 보기</button>
+          <button onclick="switchFrameworkTab('3c-pest')" id="tab-3c-pest" class="fw-tab px-3.5 py-2 rounded-[8px] text-ch-muted hover:text-white transition">3C · PEST</button>
+          <button onclick="switchFrameworkTab('swot-vrio')" id="tab-swot-vrio" class="fw-tab px-3.5 py-2 rounded-[8px] text-ch-muted hover:text-white transition">SWOT/TOWS · VRIO</button>
+        </div>
+      </div>
+
+      <!-- 3C & PEST -->
+      <div id="panel-3c-pest" class="space-y-6">
+        <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline">
+          <h3 class="font-bold text-[20px] text-white mb-5 flex items-center gap-2.5">
+            <span class="px-2.5 py-0.5 rounded-[4px] bg-ch-yellow text-ch-canvas font-mono text-xs font-bold">3C</span>
+            잠재 고객 요구 · 자사 핵심역량 · 경쟁 구도
+          </h3>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5 text-xs">
+            <div class="rounded-[12px] border border-ch-hairline p-5 bg-ch-canvas">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-bold text-white text-[16px]">Customer (잠재 고객)</span>
+                <span class="badge-assumption px-2 py-0.5 rounded-full text-[11px]">[가정]</span>
+              </div>
+              <ul class="space-y-2.5">
+                <li class="p-3 bg-ch-card rounded-[8px] border border-ch-hairline">
+                  <strong class="text-ch-yellow block mb-0.5">방산 제조기업</strong>
+                  <span class="text-ch-body">병목·납기·품질 → 생산 시뮬레이션</span>
+                </li>
+                <li class="p-3 bg-ch-card rounded-[8px] border border-ch-hairline">
+                  <strong class="text-ch-yellow block mb-0.5">군 및 기존 장비 고객</strong>
+                  <span class="text-ch-body">가동률·정비비 → 상태 분석·정비계획</span>
+                </li>
+                <li class="p-3 bg-ch-card rounded-[8px] border border-ch-hairline">
+                  <strong class="text-ch-yellow block mb-0.5">에너지 기업</strong>
+                  <span class="text-ch-body">비가동·설비 효율 → 설비 디지털트윈</span>
+                </li>
+                <li class="p-3 bg-ch-card rounded-[8px] border border-ch-hairline">
+                  <strong class="text-ch-yellow block mb-0.5">보험·공공기관</strong>
+                  <span class="text-ch-body">재난·자산 위험 → 위성 데이터 분석</span>
+                </li>
+              </ul>
+              <p class="mt-3 font-mono text-[11px] text-ch-yellow">→ 유료 실증(PoC)으로 지불 의향 검증 필수</p>
+            </div>
+
+            <div class="rounded-[12px] border border-ch-hairline p-5 bg-ch-canvas">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-bold text-white text-[16px]">Company (한화시스템)</span>
+                <span class="badge-fact px-2 py-0.5 rounded-full text-[11px]">[사실]</span>
+              </div>
+              <div class="space-y-3 text-ch-body">
+                <div class="p-3 bg-ch-card rounded-[8px] border border-ch-hairline">
+                  <div class="font-semibold text-white mb-1">방산전자 & 체계통합</div>
+                  <p>센서·레이더·전술통신·함정전투체계·SAR 위성 등 하드웨어 및 운용 도메인 이해</p>
+                </div>
+                <div class="p-3 bg-ch-card rounded-[8px] border border-ch-hairline">
+                  <div class="font-semibold text-white mb-1">ERP/MES · AI · 클라우드</div>
+                  <p>그룹 제조·금융 IT 구축 경험 및 스마트 발전소 디지털트윈 추진 기반</p>
+                </div>
+                <div class="p-3 bg-ch-card rounded-[8px] border border-ch-hairline">
+                  <div class="font-semibold text-white mb-1">PBL 장기 운영지원 경험</div>
+                  <p>수상함·군위성통신 PBL 계약을 통한 후속지원 및 정비 프로세스 노하우</p>
+                </div>
+              </div>
+              <p class="mt-3 font-mono text-[11px] text-ch-yellow">→ 기존 데이터·모듈 재사용 가능성 조사</p>
+            </div>
+
+            <div class="rounded-[12px] border border-ch-hairline p-5 bg-ch-canvas">
+              <div class="flex items-center justify-between mb-3">
+                <span class="font-bold text-white text-[16px]">Competitor (경쟁 환경)</span>
+                <span class="badge-unverified px-2 py-0.5 rounded-full text-[11px]">[미확인]</span>
+              </div>
+              <div class="space-y-3 text-ch-body">
+                <div class="p-3 bg-ch-card rounded-[8px] border border-ch-hairline">
+                  <div class="font-semibold text-white mb-1">방산·체계 중첩 기업</div>
+                  <p>LIG D&A, KAI, Leonardo, Thales 등과 일부 방산·항공·위성 분야 중첩</p>
+                </div>
+                <div class="p-3 bg-ch-card rounded-[8px] border border-ch-hairline">
+                  <div class="font-semibold text-white mb-1">글로벌 플랫폼 잠재 경쟁사</div>
+                  <p>Siemens, Dassault Systèmes, Palantir 등 범용 플랫폼 및 데이터 분석 강자</p>
+                </div>
+                <div class="p-3 bg-ch-yellow text-ch-canvas rounded-[8px]">
+                  <div class="font-bold mb-1">포지셔닝 전략</div>
+                  <p class="font-medium">범용 SW 대비 국내 방산 보안·제조공정·장비 운영에 특화된 모듈로 차별화</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- PEST 분석 & 거시 예산 지표 -->
+        <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <h3 class="font-bold text-[20px] text-white flex items-center gap-2.5">
+              <span class="px-2.5 py-0.5 rounded-[4px] bg-ch-yellow text-ch-canvas font-mono text-xs font-bold">PEST</span>
+              거시환경 및 국방·우주 예산 지표
+            </h3>
+            <span class="text-[12px] text-ch-muted">* 전체 예산은 특정 디지털트윈 시장규모가 아님 (보고서 B 인용)</span>
+          </div>
+
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="text-[12px] text-ch-muted font-mono">2025 GLOBAL MILITARY</div>
+              <div class="text-2xl sm:text-[28px] font-bold text-ch-yellow mt-1 display-tight">2조 8,870억$</div>
+              <div class="text-xs text-ch-emerald font-mono mt-1">실질 +2.9% (유럽 +14%)</div>
+            </div>
+            <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="text-[12px] text-ch-muted font-mono">2026 KR DEFENSE</div>
+              <div class="text-2xl sm:text-[28px] font-bold text-ch-yellow mt-1 display-tight">65조 8,642억</div>
+              <div class="text-xs text-ch-emerald font-mono mt-1">전년 대비 +7.5%</div>
+            </div>
+            <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="text-[12px] text-ch-muted font-mono">2026 FORCE IMPROVEMENT</div>
+              <div class="text-2xl sm:text-[28px] font-bold text-ch-yellow mt-1 display-tight">19조 9,653억</div>
+              <div class="text-xs text-ch-emerald font-mono mt-1">방위력개선비 +11.9%</div>
+            </div>
+            <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="text-[12px] text-ch-muted font-mono">2026 KASA SPACE</div>
+              <div class="text-2xl sm:text-[28px] font-bold text-ch-yellow mt-1 display-tight">1조 1,201억</div>
+              <div class="text-xs text-ch-emerald font-mono mt-1">우주항공청 예산 +16.1%</div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs">
+            <div class="p-4 rounded-[8px] border border-ch-hairline bg-ch-canvas">
+              <div class="font-bold text-white text-sm mb-1.5">P · Political</div>
+              <p class="text-ch-body mb-2">국방·우주 투자 확대, 보안·수출 규제</p>
+              <div class="pt-2 border-t border-ch-hairline text-ch-muted">
+                <span class="text-ch-yellow font-semibold">기회:</span> 디지털 전환 / <span class="text-ch-rose font-semibold">위협:</span> 인증·조달 제약
+              </div>
+            </div>
+            <div class="p-4 rounded-[8px] border border-ch-hairline bg-ch-canvas">
+              <div class="font-bold text-white text-sm mb-1.5">E · Economic</div>
+              <p class="text-ch-body mb-2">운영비·공급망·설비투자 부담 가중</p>
+              <div class="pt-2 border-t border-ch-hairline text-ch-muted">
+                <span class="text-ch-yellow font-semibold">기회:</span> 반복 서비스·비용절감 수요 가설
+              </div>
+            </div>
+            <div class="p-4 rounded-[8px] border border-ch-hairline bg-ch-canvas">
+              <div class="font-bold text-white text-sm mb-1.5">S · Social</div>
+              <p class="text-ch-body mb-2">숙련인력 부족 가능성, 안전 요구 증대</p>
+              <div class="pt-2 border-t border-ch-hairline text-ch-muted">
+                <span class="text-ch-yellow font-semibold">기회:</span> 자동화·안전관리 (별도 통계 검증)
+              </div>
+            </div>
+            <div class="p-4 rounded-[8px] border border-ch-hairline bg-ch-canvas">
+              <div class="font-bold text-white text-sm mb-1.5">T · Technological</div>
+              <p class="text-ch-body mb-2">AI·디지털트윈·클라우드·위성 기술 융합</p>
+              <div class="pt-2 border-t border-ch-hairline text-ch-muted">
+                <span class="text-ch-yellow font-semibold">기회:</span> 통합 서비스 / <span class="text-ch-rose font-semibold">위협:</span> 데이터 품질
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SWOT/TOWS & VRIO/Ansoff -->
+      <div id="panel-swot-vrio" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-ch-card rounded-[12px] p-6 border border-ch-hairline space-y-5">
+          <h3 class="font-bold text-[20px] text-white flex items-center gap-2.5">
+            <span class="px-2.5 py-0.5 rounded-[4px] bg-ch-yellow text-ch-canvas font-mono text-xs font-bold">SWOT & TOWS</span>
+            내외부 진단 및 4대 실행 방향
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="font-bold text-ch-yellow mb-1">강점 (S)</div>
+              <p class="text-ch-body">방산전자·ICT·AI 포트폴리오, 공급 및 PBL 경험, 그룹 제조 연계 가능성</p>
+            </div>
+            <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="font-bold text-ch-muted mb-1">약점 (W)</div>
+              <p class="text-ch-body">방산·고객 집중, 일부 투자 손실, 글로벌 서비스망 및 제품화 역량 미검증</p>
+            </div>
+            <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="font-bold text-ch-emerald mb-1">기회 (O)</div>
+              <p class="text-ch-body">국방·산업 디지털 전환, 운영지원 확대, 위성 데이터 활용 수요</p>
+            </div>
+            <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="font-bold text-ch-rose mb-1">위협 (T)</div>
+              <p class="text-ch-body">글로벌 플랫폼 선점, 보안·수출 규제, 데이터 접근 제약, 투자 회수 불확실성</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs pt-1">
+            <div class="p-4 rounded-[8px] bg-ch-yellow text-ch-canvas">
+              <span class="font-mono font-bold text-[11px] uppercase">SO STRATEGY</span>
+              <div class="font-bold text-[15px] mt-0.5 mb-1">방산전자+ICT 기반 디지털트윈 제품화</div>
+              <p class="font-medium opacity-90">핵심 기술 융합을 통한 표준 모듈형 플랫폼 구축</p>
+            </div>
+            <div class="p-4 rounded-[8px] bg-ch-elevated border border-ch-hairline text-white">
+              <span class="font-mono font-bold text-[11px] text-ch-yellow uppercase">ST STRATEGY</span>
+              <div class="font-bold text-[15px] mt-0.5 mb-1">기존 공급·PBL 경험 활용 예지정비</div>
+              <p class="text-ch-body">장비 운용 신뢰성 기반 후속지원 시장 선점</p>
+            </div>
+            <div class="p-4 rounded-[8px] bg-ch-elevated border border-ch-hairline text-white">
+              <span class="font-mono font-bold text-[11px] text-ch-emerald uppercase">WO STRATEGY</span>
+              <div class="font-bold text-[15px] mt-0.5 mb-1">민수 제조·위성 데이터 고객 다변화</div>
+              <p class="text-ch-body">방산 외 제조·에너지 고객 확보로 집중도 완화</p>
+            </div>
+            <div class="p-4 rounded-[8px] bg-ch-elevated border border-ch-hairline text-white">
+              <span class="font-mono font-bold text-[11px] text-ch-muted uppercase">WT STRATEGY</span>
+              <div class="font-bold text-[15px] mt-0.5 mb-1">단계적 실증·파트너십·중단 기준 설정</div>
+              <p class="text-ch-body">소규모 PoC 검증 및 Stage-Gate 통제</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-ch-card rounded-[12px] p-6 border border-ch-hairline flex flex-col justify-between space-y-5">
+          <div>
+            <h3 class="font-bold text-[20px] text-white mb-4 flex items-center gap-2.5">
+              <span class="px-2.5 py-0.5 rounded-[4px] bg-ch-elevated text-ch-yellow font-mono text-xs font-bold border border-ch-hairline">VRIO & ANSOFF</span>
+              지속가능 경쟁우위 & 확장 경로
+            </h3>
+
+            <div class="overflow-hidden rounded-[8px] border border-ch-hairline text-xs">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-ch-canvas text-ch-muted font-mono">
+                  <tr>
+                    <th class="p-2.5 border-b border-ch-hairline w-24">VRIO</th>
+                    <th class="p-2.5 border-b border-ch-hairline">판단 및 검증 과제</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-ch-hairline bg-ch-canvas/50">
+                  <tr>
+                    <td class="p-2.5 font-bold text-ch-yellow">Value</td>
+                    <td class="p-2.5 text-ch-body">장비 운영과 생산 개선에 가치 제공 가능 (실증 필요)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 font-bold text-ch-yellow">Rarity</td>
+                    <td class="p-2.5 text-ch-body">방산·ICT 결합은 차별화 후보이나 희소성 미입증</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 font-bold text-ch-yellow">Imitability</td>
+                    <td class="p-2.5 text-ch-body">데이터·고객 관계·모델 자산이 장벽 후보 (미입증)</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 font-bold text-ch-yellow">Organization</td>
+                    <td class="p-2.5 text-ch-body">사업부 협업·제품 조직·데이터 권리 확보 [미확인]</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline space-y-3 text-xs">
+            <div class="font-mono text-xs font-bold text-ch-yellow">ANSOFF 2-STAGE EXPANSION</div>
+            <div class="p-3 bg-ch-card rounded-[8px] border border-ch-hairline">
+              <div class="font-bold text-white mb-1">1단계: 제품개발 (Product Development)</div>
+              <p class="text-ch-body">기존 그룹 제조사업장 및 방산 고객 대상 신규 디지털트윈 플랫폼 판매</p>
+            </div>
+            <div class="p-3 bg-ch-card rounded-[8px] border border-ch-hairline">
+              <div class="font-bold text-ch-yellow mb-1">2단계: 연관 다각화 (Related Diversification)</div>
+              <p class="text-ch-body">실증 검증 후 외부 방산 제조사 및 민수·에너지 신규 고객 확대</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. 신규사업 후보 및 가중평가 -->
+    <section id="sec-evaluation" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-ch-hairline pb-6">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="font-mono text-xs font-semibold tracking-[1.5px] text-ch-yellow uppercase">SECTION 04 · SCORING</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium badge-assumption">[가정] 1~5점 척도</span>
+          </div>
+          <h2 class="text-3xl sm:text-[40px] font-bold leading-[1.15] display-tight text-white">신규사업 후보 5종 가중평가</h2>
+        </div>
+        <p class="font-mono text-xs text-ch-muted">
+          산식: Σ(가중치 × 점수 ÷ 5) × 100 · 투자효율·리스크는 부담이 낮을수록 고점
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-5 bg-ch-card rounded-[12px] p-6 border border-ch-hairline">
+          <h3 class="font-semibold text-[18px] text-white mb-1">상위 3개 후보 역량 프로파일</h3>
+          <p class="text-[13px] text-ch-muted mb-4">디지털트윈(89점)과 예지정비(87점)가 투자효율·수익지속성 우위</p>
+          <div class="relative h-72 w-full">
+            <canvas id="chartRadar"></canvas>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 bg-ch-card rounded-[12px] p-6 border border-ch-hairline space-y-4">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs text-center border-collapse font-mono">
+              <thead>
+                <tr class="bg-ch-canvas text-ch-muted border-b border-ch-hairline">
+                  <th class="p-3 text-left font-sans text-white">평가 기준</th>
+                  <th class="p-3">가중치</th>
+                  <th class="p-3 bg-ch-yellow text-ch-canvas font-sans font-bold">디지털트윈</th>
+                  <th class="p-3 font-sans text-white">예지정비</th>
+                  <th class="p-3 font-sans">위성 데이터</th>
+                  <th class="p-3 font-sans">시설 안전</th>
+                  <th class="p-3 font-sans">보안 클라우드</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-ch-hairline">
+                <tr>
+                  <td class="p-2.5 text-left font-sans text-ch-body">기술 연계성</td>
+                  <td class="p-2.5 text-ch-muted">30%</td>
+                  <td class="p-2.5 text-ch-yellow font-bold">5</td>
+                  <td class="p-2.5 text-white">5</td>
+                  <td class="p-2.5 text-ch-body">5</td>
+                  <td class="p-2.5 text-ch-body">4</td>
+                  <td class="p-2.5 text-ch-body">4</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-left font-sans text-ch-body">시장 성장성</td>
+                  <td class="p-2.5 text-ch-muted">20%</td>
+                  <td class="p-2.5 text-ch-yellow font-bold">4</td>
+                  <td class="p-2.5 text-white">4</td>
+                  <td class="p-2.5 text-ch-emerald font-bold">5</td>
+                  <td class="p-2.5 text-ch-body">4</td>
+                  <td class="p-2.5 text-ch-body">4</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-left font-sans text-ch-body">투자 효율성</td>
+                  <td class="p-2.5 text-ch-muted">15%</td>
+                  <td class="p-2.5 text-ch-yellow font-bold">4</td>
+                  <td class="p-2.5 text-white">4</td>
+                  <td class="p-2.5 text-ch-rose">2</td>
+                  <td class="p-2.5 text-ch-body">3</td>
+                  <td class="p-2.5 text-ch-body">3</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-left font-sans text-ch-body">수익 지속성</td>
+                  <td class="p-2.5 text-ch-muted">15%</td>
+                  <td class="p-2.5 text-ch-yellow font-bold">5</td>
+                  <td class="p-2.5 text-white">5</td>
+                  <td class="p-2.5 text-ch-body">4</td>
+                  <td class="p-2.5 text-ch-body">4</td>
+                  <td class="p-2.5 text-ch-emerald font-bold">5</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-left font-sans text-ch-body">경쟁 차별화</td>
+                  <td class="p-2.5 text-ch-muted">10%</td>
+                  <td class="p-2.5 text-ch-yellow font-bold">4</td>
+                  <td class="p-2.5 text-ch-amber">3</td>
+                  <td class="p-2.5 text-ch-body">4</td>
+                  <td class="p-2.5 text-ch-body">3</td>
+                  <td class="p-2.5 text-ch-rose">2</td>
+                </tr>
+                <tr>
+                  <td class="p-2.5 text-left font-sans text-ch-body">리스크 관리</td>
+                  <td class="p-2.5 text-ch-muted">10%</td>
+                  <td class="p-2.5 text-ch-yellow font-bold">4</td>
+                  <td class="p-2.5 text-white">4</td>
+                  <td class="p-2.5 text-ch-rose">2</td>
+                  <td class="p-2.5 text-ch-body">3</td>
+                  <td class="p-2.5 text-ch-rose">2</td>
+                </tr>
+                <tr class="bg-ch-canvas font-bold text-sm">
+                  <td class="p-3 text-left font-sans text-white">환산 총점</td>
+                  <td class="p-3 text-ch-muted">100%</td>
+                  <td class="p-3 bg-ch-yellow text-ch-canvas">89</td>
+                  <td class="p-3 text-white">87</td>
+                  <td class="p-3 text-ch-body">80</td>
+                  <td class="p-3 text-ch-body">73</td>
+                  <td class="p-3 text-ch-body">72</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline text-xs text-ch-body space-y-1">
+            <div class="font-mono text-ch-yellow font-semibold">SENSITIVITY NOTE</div>
+            <p>• 1위(89)와 2위(87) 격차는 차별화 항목 가정(4 vs 3)에서만 발생하므로 우위가 견고하지 않음 → <strong>예지정비를 초기 모듈 또는 독립 대안으로 병행 검증</strong> 권고.</p>
+            <p>• 위성 데이터는 외부 영상 구매 방식을 적용해 초기 투자 부담을 낮출 경우 재평가 가능.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. 플랫폼 아키텍처 & 5대 모듈 & BMC -->
+    <section id="sec-platform" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-ch-hairline pb-6">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="font-mono text-xs font-semibold tracking-[1.5px] text-ch-yellow uppercase">SECTION 05 · ARCHITECTURE</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium badge-analysis">[분석] 제품 구성 & BMC</span>
+          </div>
+          <h2 class="text-3xl sm:text-[40px] font-bold leading-[1.15] display-tight text-white">플랫폼 아키텍처 · 5대 모듈 · BMC</h2>
+        </div>
+        <p class="text-[14px] text-ch-muted">초기 범위는 제조공정과 설비 운영으로 제한하여 범위 과대 리스크 통제</p>
+      </div>
+
+      <!-- 데이터 파이프라인 -->
+      <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline">
+        <div class="font-mono text-xs text-ch-yellow mb-4">DATA FLOW PIPELINE // HANWHA DIGITAL TWIN PLATFORM</div>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3 text-xs">
+          <div class="bg-ch-canvas border border-ch-hairline rounded-[8px] p-4">
+            <span class="font-mono text-ch-muted">01. INGEST</span>
+            <h4 class="font-semibold text-[15px] text-white mt-1">설비 및 ERP/MES 데이터</h4>
+            <p class="text-ch-body mt-1">센서·PLC·생산·정비 이력 수집</p>
+          </div>
+          <div class="bg-ch-canvas border border-ch-hairline rounded-[8px] p-4">
+            <span class="font-mono text-ch-muted">02. QUALITY</span>
+            <h4 class="font-semibold text-[15px] text-white mt-1">데이터 통합 및 품질 검증</h4>
+            <p class="text-ch-body mt-1">표준 스키마 정합성·접근 통제</p>
+          </div>
+          <div class="bg-ch-canvas border border-ch-yellow rounded-[8px] p-4">
+            <span class="font-mono text-ch-yellow">03. SIMULATE</span>
+            <h4 class="font-semibold text-[15px] text-white mt-1">가상 모델 및 시뮬레이션</h4>
+            <p class="text-ch-body mt-1">물리·이산사건·AI 예측 구동</p>
+          </div>
+          <div class="bg-ch-canvas border border-ch-hairline rounded-[8px] p-4">
+            <span class="font-mono text-ch-muted">04. CALIBRATE</span>
+            <h4 class="font-semibold text-[15px] text-white mt-1">모델 검증 및 보정 (V&V)</h4>
+            <p class="text-ch-body mt-1">실측값 비교 및 오차 보정</p>
+          </div>
+          <div class="bg-ch-yellow text-ch-canvas rounded-[8px] p-4">
+            <span class="font-mono font-bold opacity-80">05. DECIDE</span>
+            <h4 class="font-bold text-[15px] mt-1">생산 최적화 · 예지정비</h4>
+            <p class="font-medium mt-1">실시간 운영 의사결정 지원</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5대 모듈 -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 text-xs">
+        <div class="bg-ch-card rounded-[12px] p-5 border border-ch-yellow">
+          <span class="font-mono text-[11px] text-ch-yellow font-semibold">CORE 01</span>
+          <h4 class="font-bold text-[16px] text-white mt-1">Smart Factory Twin</h4>
+          <p class="text-ch-body mt-1.5">공정·병목·자원 분석</p>
+          <div class="mt-3 pt-2.5 border-t border-ch-hairline text-ch-yellow font-medium">가치: 생산량, 리드타임</div>
+        </div>
+        <div class="bg-ch-card rounded-[12px] p-5 border border-ch-yellow">
+          <span class="font-mono text-[11px] text-ch-yellow font-semibold">CORE 02</span>
+          <h4 class="font-bold text-[16px] text-white mt-1">Predictive Maintenance</h4>
+          <p class="text-ch-body mt-1.5">상태 이상 분석, 정비 계획</p>
+          <div class="mt-3 pt-2.5 border-t border-ch-hairline text-ch-yellow font-medium">가치: 가동률, 정비비</div>
+        </div>
+        <div class="bg-ch-card rounded-[12px] p-5 border border-ch-hairline">
+          <span class="font-mono text-[11px] text-ch-muted">MODULE 03</span>
+          <h4 class="font-bold text-[16px] text-white mt-1">Virtual Test</h4>
+          <p class="text-ch-body mt-1.5">비전투 장비 및 시스템 가상검증</p>
+          <div class="mt-3 pt-2.5 border-t border-ch-hairline text-ch-muted">가치: 시험 비용, 모델 오차</div>
+        </div>
+        <div class="bg-ch-card rounded-[12px] p-5 border border-ch-hairline">
+          <span class="font-mono text-[11px] text-ch-muted">MODULE 04</span>
+          <h4 class="font-bold text-[16px] text-white mt-1">Logistics Twin</h4>
+          <p class="text-ch-body mt-1.5">재고·물류 흐름 분석</p>
+          <div class="mt-3 pt-2.5 border-t border-ch-hairline text-ch-muted">가치: 재고비, 서비스 수준</div>
+        </div>
+        <div class="bg-ch-card rounded-[12px] p-5 border border-ch-hairline">
+          <span class="font-mono text-[11px] text-ch-muted">MODULE 05</span>
+          <h4 class="font-bold text-[16px] text-white mt-1">Energy Twin</h4>
+          <p class="text-ch-body mt-1.5">발전·산업 설비 운영 분석</p>
+          <div class="mt-3 pt-2.5 border-t border-ch-hairline text-ch-muted">가치: 에너지 효율, 비가동시간</div>
+        </div>
+      </div>
+
+      <!-- BMC 9-Block -->
+      <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline space-y-3 text-xs">
+        <h3 class="font-bold text-[20px] text-white mb-2">비즈니스 모델 캔버스 (BMC)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
+          <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+            <div class="font-mono text-ch-yellow font-bold mb-2">PARTNERS</div>
+            <p class="text-ch-body leading-relaxed">그룹사, 국방·산업 연구기관, 전문 SW 기업</p>
+          </div>
+          <div class="space-y-3">
+            <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="font-mono text-ch-yellow font-bold mb-1.5">ACTIVITIES</div>
+              <p class="text-ch-body">데이터 연동, 모델 개발·검증, 공통 모듈 제품화</p>
+            </div>
+            <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="font-mono text-ch-yellow font-bold mb-1.5">RESOURCES</div>
+              <p class="text-ch-body">데이터 접근권, 모델·SW 인력, 기존 ICT 자산</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-[8px] bg-ch-yellow text-ch-canvas flex flex-col justify-center">
+            <div class="font-mono font-bold text-[11px] uppercase mb-2">VALUE PROPOSITION</div>
+            <p class="font-bold text-[16px] leading-snug">생산·정비·운영 비용 절감 및 설비 신뢰성 개선</p>
+          </div>
+          <div class="space-y-3">
+            <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="font-mono text-ch-yellow font-bold mb-1.5">RELATIONSHIPS</div>
+              <p class="text-ch-body">유료 실증, 장기 운영지원, 모델 업데이트</p>
+            </div>
+            <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="font-mono text-ch-yellow font-bold mb-1.5">CHANNELS</div>
+              <p class="text-ch-body">기존 고객망, B2B/B2G 영업, 파트너</p>
+            </div>
+          </div>
+          <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+            <div class="font-mono text-ch-yellow font-bold mb-2">CUSTOMERS</div>
+            <p class="text-ch-body leading-relaxed">그룹 제조사업장, 외부 방산 제조사, 에너지 기업</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+            <span class="font-mono text-ch-muted font-bold mr-2">COST STRUCTURE:</span>
+            <span class="text-ch-body">개발, 현장 연동, 보안 인증, 인프라, 고객지원</span>
+          </div>
+          <div class="p-3.5 rounded-[8px] bg-ch-canvas border border-ch-yellow">
+            <span class="font-mono text-ch-yellow font-bold mr-2">REVENUE STREAMS:</span>
+            <span class="text-white font-semibold">구축비 + 라이선스 + 구독료 + 유지보수</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. 수익성 시나리오 시뮬레이터 & 4단계 로드맵 -->
+    <section id="sec-roadmap" class="space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-ch-hairline pb-6">
+        <div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="font-mono text-xs font-semibold tracking-[1.5px] text-ch-yellow uppercase">SECTION 06 · ECONOMICS & ROADMAP</span>
+            <span class="px-2.5 py-0.5 rounded-full text-[12px] font-medium badge-assumption">[가정] 민감도 시나리오</span>
+          </div>
+          <h2 class="text-3xl sm:text-[40px] font-bold leading-[1.15] display-tight text-white">수익성 시뮬레이터 & 4단계 진출 로드맵</h2>
+        </div>
+        <p class="text-[13px] text-ch-muted">* 단순 차액은 회계상 영업이익이 아니며 실제 사업계획 시 고정비·변동비 분리 및 NPV 산출 필요</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- 좌측 3대 시나리오 차트 -->
+        <div class="lg:col-span-6 bg-ch-card rounded-[12px] p-6 border border-ch-hairline flex flex-col justify-between">
+          <div>
+            <h3 class="font-semibold text-[18px] text-white mb-1">첫해 수익성 시나리오 (단위: 억원)</h3>
+            <p class="text-[13px] text-ch-muted mb-4">가정: 구축비 5억/사, 연 이용료 1억/사, 총사업비 80억 고정</p>
+          </div>
+          <div class="relative h-60 w-full">
+            <canvas id="chartScenario"></canvas>
+          </div>
+          <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-ch-hairline text-center font-mono text-xs">
+            <div class="p-2.5 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="text-ch-muted">보수 (10사)</div>
+              <div class="text-white font-bold mt-0.5">매출 60억</div>
+              <div class="text-ch-rose font-bold">-20억</div>
+            </div>
+            <div class="p-2.5 rounded-[8px] bg-ch-canvas border border-ch-yellow">
+              <div class="text-ch-yellow">기준 (20사)</div>
+              <div class="text-white font-bold mt-0.5">매출 120억</div>
+              <div class="text-ch-emerald font-bold">+40억 (반복 20억)</div>
+            </div>
+            <div class="p-2.5 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="text-ch-muted">낙관 (30사)</div>
+              <div class="text-white font-bold mt-0.5">매출 180억</div>
+              <div class="text-ch-emerald font-bold">+100억</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 우측 인터랙티브 시뮬레이터 -->
+        <div class="lg:col-span-6 bg-ch-card rounded-[12px] p-6 border border-ch-hairline flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h3 class="font-semibold text-[18px] text-white">수익성 민감도 시뮬레이터</h3>
+              <button onclick="resetSimulator()" class="no-print font-mono text-xs px-3 py-1.5 rounded-[8px] bg-ch-elevated hover:bg-ch-hairlineStrong text-white transition">RESET</button>
+            </div>
+            <p class="text-[13px] text-ch-muted mb-5">고객 수와 단가 가정 조정 시 첫해 매출 및 손익분기점(BEP) 실시간 계산</p>
+
+            <div class="space-y-4 text-xs">
+              <div>
+                <div class="flex justify-between mb-1 font-mono">
+                  <span class="text-ch-body">도입 고객 수</span>
+                  <span class="font-bold text-ch-yellow text-sm"><span id="val-customers">20</span> 개사</span>
+                </div>
+                <input type="range" id="sim-customers" min="5" max="50" step="1" value="20" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1 font-mono">
+                  <span class="text-ch-body">고객당 초기 구축비</span>
+                  <span class="font-bold text-white text-sm"><span id="val-setup">5</span> 억원</span>
+                </div>
+                <input type="range" id="sim-setup" min="1" max="15" step="0.5" value="5" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1 font-mono">
+                  <span class="text-ch-body">고객당 연 이용료 (반복)</span>
+                  <span class="font-bold text-white text-sm"><span id="val-arr">1.0</span> 억원/년</span>
+                </div>
+                <input type="range" id="sim-arr" min="0.5" max="5" step="0.5" value="1" class="w-full" />
+              </div>
+              <div>
+                <div class="flex justify-between mb-1 font-mono">
+                  <span class="text-ch-body">총사업비 가정</span>
+                  <span class="font-bold text-ch-muted text-sm"><span id="val-cost">80</span> 억원</span>
+                </div>
+                <input type="range" id="sim-cost" min="30" max="150" step="5" value="80" class="w-full" />
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-ch-hairline grid grid-cols-3 gap-3 text-center font-mono">
+            <div class="bg-ch-canvas rounded-[8px] p-3 border border-ch-hairline">
+              <div class="text-[11px] text-ch-muted">첫해 총 매출</div>
+              <div class="text-xl font-bold text-ch-yellow mt-0.5"><span id="res-revenue">120</span>억</div>
+            </div>
+            <div class="bg-ch-canvas rounded-[8px] p-3 border border-ch-hairline">
+              <div class="text-[11px] text-ch-muted">연간 반복매출</div>
+              <div class="text-xl font-bold text-white mt-0.5"><span id="res-recurring">20</span>억</div>
+            </div>
+            <div id="res-profit-box" class="bg-ch-canvas rounded-[8px] p-3 border border-ch-emerald">
+              <div class="text-[11px] text-ch-muted">단순 차액</div>
+              <div id="res-profit" class="text-xl font-bold text-ch-emerald mt-0.5">+40억</div>
+            </div>
+          </div>
+          <div class="mt-2 text-right font-mono text-[11px] text-ch-muted">
+            손익분기 고객 수(BEP): <strong id="res-bep" class="text-ch-yellow">13.3개사</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4단계 로드맵 -->
+      <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline space-y-4">
+        <h3 class="font-bold text-[20px] text-white">단계별 진출 로드맵 (Stage-Gate)</h3>
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-xs">
+          <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+            <span class="px-2 py-0.5 rounded bg-ch-yellow text-ch-canvas font-mono font-bold">2027 · PHASE 1</span>
+            <h4 class="font-bold text-[15px] text-white mt-2 mb-1">기존 사업 조사 & 공정 PoC</h4>
+            <p class="text-ch-body mb-3">중복 기술 조사, 제조공정 시범 구축, 데이터 권리 확인</p>
+            <div class="pt-2 border-t border-ch-hairline text-ch-muted">진입조건: 고객 문제·모델 정확도·경제적 가치 검증</div>
+          </div>
+          <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+            <span class="px-2 py-0.5 rounded bg-ch-elevated text-ch-yellow font-mono font-bold border border-ch-hairline">2028 · PHASE 2</span>
+            <h4 class="font-bold text-[15px] text-white mt-2 mb-1">공통 모듈 제품화 & 유료 실증</h4>
+            <p class="text-ch-body mb-3">표준 모듈화, 예지정비 연계, 초기 유료 실증 수행</p>
+            <div class="pt-2 border-t border-ch-hairline text-ch-muted">진입조건: 유료 계약 및 반복 구축 가능성 확인</div>
+          </div>
+          <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+            <span class="px-2 py-0.5 rounded bg-ch-elevated text-white font-mono font-bold border border-ch-hairline">2029 · PHASE 3</span>
+            <h4 class="font-bold text-[15px] text-white mt-2 mb-1">외부 제조·에너지 고객 확대</h4>
+            <p class="text-ch-body mb-3">민수 제조·발전 설비 시장으로 고객 다변화 전개</p>
+            <div class="pt-2 border-t border-ch-hairline text-ch-muted">진입조건: 고객별 개발비 통제 및 계약 갱신율 확인</div>
+          </div>
+          <div class="p-4 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+            <span class="px-2 py-0.5 rounded bg-ch-elevated text-ch-muted font-mono font-bold border border-ch-hairline">2030+ · PHASE 4</span>
+            <h4 class="font-bold text-[15px] text-white mt-2 mb-1">해외 운영지원 & 현지 인증</h4>
+            <p class="text-ch-body mb-3">수출 무기체계 운영지원 연계 및 현지 보안 규제 대응</p>
+            <div class="pt-2 border-t border-ch-hairline text-ch-muted">진입조건: 현지 파트너 및 수익성 확보 확인</div>
+          </div>
+        </div>
+        <div class="p-3.5 rounded-[8px] bg-ch-canvas border border-ch-rose text-xs text-ch-body">
+          <strong class="text-ch-rose font-mono mr-2">[STOP GATE]</strong>
+          실증 실패, 데이터 접근 불가, 기존 제품과 중복, 고객 지불 의향 부재 시 즉시 투자 확대 보류.
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. 리스크·KPI, 직무 연계 & 최종 검증 체크리스트 -->
+    <section id="sec-interview" class="space-y-8">
+      <div class="border-b border-ch-hairline pb-6">
+        <div class="flex items-center gap-2 mb-2">
+          <span class="font-mono text-xs font-semibold tracking-[1.5px] text-ch-yellow uppercase">SECTION 07 · GOVERNANCE & INTERVIEW</span>
+        </div>
+        <h2 class="text-3xl sm:text-[40px] font-bold leading-[1.15] display-tight text-white">리스크·KPI · 직무 연계 · 최종 검증 체크리스트</h2>
+      </div>
+
+      <!-- 리스크-KPI 테이블 -->
+      <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline overflow-x-auto">
+        <table class="w-full text-xs text-left border-collapse">
+          <thead>
+            <tr class="bg-ch-canvas text-ch-muted font-mono border-b border-ch-hairline">
+              <th class="p-3 w-36 text-white">RISK</th>
+              <th class="p-3 text-white">MITIGATION (대응 방안)</th>
+              <th class="p-3 w-56 text-ch-yellow">KPI</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-ch-hairline">
+            <tr>
+              <td class="p-3 font-semibold text-ch-rose">모델 오류</td>
+              <td class="p-3 text-ch-body">V&V 검증 절차 및 실제 관측값과의 지속 비교·보정</td>
+              <td class="p-3 font-mono text-white">예측 오차, 재현성</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-ch-rose">보안·데이터 권리</td>
+              <td class="p-3 text-ch-body">권한관리 체계화, 계약 시 데이터 권리·인증 사전 검토</td>
+              <td class="p-3 font-mono text-white">보안 적합성</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-ch-amber">경쟁 및 중복</td>
+              <td class="p-3 text-ch-body">기존 사내 제품 전수 조사 및 국내 특화 범위 설정</td>
+              <td class="p-3 font-mono text-white">유료 실증 전환율</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-ch-amber">구축비 증가</td>
+              <td class="p-3 text-ch-body">표준 인터페이스 및 재사용 가능한 모듈화 설계</td>
+              <td class="p-3 font-mono text-white">고객당 구축 공수</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white">가치 미달</td>
+              <td class="p-3 text-ch-body">도입 전 기준선(Baseline) 대비 실증 후 정량 비교</td>
+              <td class="p-3 font-mono text-white">가동률, 리드타임, 정비비</td>
+            </tr>
+            <tr>
+              <td class="p-3 font-semibold text-white">수익성 악화</td>
+              <td class="p-3 text-ch-body">단계적 분할 투자 및 구독 계약 갱신율 검증</td>
+              <td class="p-3 font-mono text-white">반복 매출, 갱신율, 공헌이익</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- 직무 연계 & 면접 스크립트 -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-ch-card rounded-[12px] p-6 border border-ch-hairline space-y-4">
+          <h3 class="font-bold text-[18px] text-white">산업공학·시뮬레이션 직무 역량 연계</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="font-bold text-ch-yellow mb-1">이산사건 시뮬레이션 (DES)</div>
+              <p class="text-ch-body">생산·물류 라인의 병목 구간 및 버퍼·레이아웃 분석</p>
+            </div>
+            <div class="p-3.5 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="font-bold text-ch-yellow mb-1">확률·통계 분석</div>
+              <p class="text-ch-body">불확실성 모델링 및 설비 고장 분포·신뢰성 분석</p>
+            </div>
+            <div class="p-3.5 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="font-bold text-ch-yellow mb-1">수리적 최적화</div>
+              <p class="text-ch-body">설비·인력 자원배분, 예방정비 일정 및 생산계획 최적화</p>
+            </div>
+            <div class="p-3.5 rounded-[8px] bg-ch-canvas border border-ch-hairline">
+              <div class="font-bold text-ch-yellow mb-1">V&V (모델 검증·확인)</div>
+              <p class="text-ch-body">모델 가정·예측 정확도·현장 타당성 정량 검증</p>
+            </div>
+          </div>
+          <div class="p-3.5 rounded-[8px] bg-ch-canvas border border-ch-hairline text-xs text-ch-body">
+            <strong class="text-white">경험 정리 프레임:</strong> 문제 → 모델 및 가정 → 개인 역할 → 검증 방법 → 실제 결과와 한계 → 사업 적용
+          </div>
+        </div>
+
+        <!-- 면접 답변 카드 (cta-band-yellow 스타일 적용) -->
+        <div class="lg:col-span-5 bg-ch-yellow text-ch-canvas rounded-[12px] p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-mono text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-ch-canvas text-ch-yellow">INTERVIEW PITCH</span>
+              <button onclick="copyInterviewScript()" class="no-print font-mono text-xs px-3 py-1.5 rounded-[8px] bg-ch-canvas text-white hover:opacity-90 transition">
+                <span id="copy-btn-text">COPY SCRIPT</span>
+              </button>
+            </div>
+            <blockquote id="interview-script" class="text-[14px] font-medium leading-relaxed">
+              “저는 한화시스템이 AI 기반 국방·산업 디지털트윈 플랫폼을 제품화하는 사업을 우선 검토해야 한다고 생각합니다. 3C 분석에서는 방산전자와 ICT의 결합 가능성을, PEST에서는 디지털 전환과 운영 효율화 기회를, SWOT에서는 고객 집중과 신규 투자 위험을 확인했습니다. 기존 디지털트윈 기술을 활용해 생산 최적화와 예지정비를 표준 모듈로 제공한다면 고객 다변화와 반복 매출 확보를 기대할 수 있습니다. 다만 실제 수요와 기존 사업 중복 여부를 유료 실증으로 검증해야 합니다. 저는 산업공학과 시뮬레이션 경험을 활용해 모델 검증과 병목 분석에 기여하고 싶습니다.”
+            </blockquote>
+          </div>
+          <div class="mt-4 pt-3 border-t border-ch-canvas/20 text-xs font-semibold">
+            핵심 포인트: 기술 자체보다 ‘공통 플랫폼 제품화·고객 다변화·유료 실증 검증’ 강조
+          </div>
+        </div>
+      </div>
+
+      <!-- 7대 최종 검증 체크리스트 -->
+      <div class="bg-ch-card rounded-[12px] p-6 border border-ch-hairline">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <h3 class="font-bold text-[18px] text-white">최종 검증 체크리스트</h3>
+          <span class="font-mono text-xs font-bold text-ch-canvas bg-ch-yellow px-3 py-1 rounded-full">
+            PROGRESS: <span id="check-progress">0</span> / 7
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+          <label class="flex items-start gap-3 p-3.5 rounded-[8px] border border-ch-hairline bg-ch-canvas cursor-pointer">
+            <input type="checkbox" class="chk-item mt-0.5 w-4 h-4 accent-[#faff69]" />
+            <span class="text-ch-bodyStrong">기존 디지털트윈 제품·프로젝트·특허·조직과 신규 제안의 중복 여부</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-[8px] border border-ch-hairline bg-ch-canvas cursor-pointer">
+            <input type="checkbox" class="chk-item mt-0.5 w-4 h-4 accent-[#faff69]" />
+            <span class="text-ch-bodyStrong">잠재 고객 인터뷰, 발주 사례, 지불 의향 및 데이터 접근권</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-[8px] border border-ch-hairline bg-ch-canvas cursor-pointer">
+            <input type="checkbox" class="chk-item mt-0.5 w-4 h-4 accent-[#faff69]" />
+            <span class="text-ch-bodyStrong">경쟁사 제품별 기능·가격·구축기간 및 차별화 검증</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-[8px] border border-ch-hairline bg-ch-canvas cursor-pointer">
+            <input type="checkbox" class="chk-item mt-0.5 w-4 h-4 accent-[#faff69]" />
+            <span class="text-ch-bodyStrong">TAM/SAM/SOM, 개발비, 변동비, NPV 및 투자 회수기간</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-[8px] border border-ch-hairline bg-ch-canvas cursor-pointer">
+            <input type="checkbox" class="chk-item mt-0.5 w-4 h-4 accent-[#faff69]" />
+            <span class="text-ch-bodyStrong">보안·인증·수출 규제 및 데이터 소유권</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-[8px] border border-ch-hairline bg-ch-canvas cursor-pointer">
+            <input type="checkbox" class="chk-item mt-0.5 w-4 h-4 accent-[#faff69]" />
+            <span class="text-ch-bodyStrong">2026년 분기보고서 DART 원문(20261112000663) 및 최신 계약 상태</span>
+          </label>
+          <label class="flex items-start gap-3 p-3.5 rounded-[8px] border border-ch-hairline bg-ch-canvas cursor-pointer md:col-span-2">
+            <input type="checkbox" class="chk-item mt-0.5 w-4 h-4 accent-[#faff69]" />
+            <span class="text-ch-bodyStrong">평가 가중치의 이해관계자 합의와 예지정비 단독 사업 대비 민감도 재평가</span>
+          </label>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 푸터 (footer: Near-Pure Black) -->
+  <footer class="bg-ch-canvas border-t border-ch-hairline py-12 px-4 sm:px-6 lg:px-8 text-[13px] text-ch-muted">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between gap-4">
+      <div>
+        <div class="font-bold text-white mb-1">한화시스템 신규사업 발굴 및 진출 전략 통합 보고서 (2026.12.14)</div>
+        <p>출처: 첨부 기업조사보고서(1) 및 취업 지원용 딥리서치 보고서 재검증 완성본 · 독립 전략 제안 자료</p>
+      </div>
+      <div class="font-mono text-xs text-ch-mutedSoft">
+        DESIGN SYSTEM: CLICKHOUSE-INSPIRED HIGH CONTRAST
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (mobileMenuBtn && mobileMenu) {
+      mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    }
+
+    function switchFrameworkTab(mode) {
+      const panel3c = document.getElementById('panel-3c-pest');
+      const panelSwot = document.getElementById('panel-swot-vrio');
+      document.querySelectorAll('.fw-tab').forEach(t => {
+        t.classList.remove('bg-ch-card', 'text-white');
+        t.classList.add('text-ch-muted');
+      });
+      const activeTab = document.getElementById('tab-' + mode);
+      if (activeTab) {
+        activeTab.classList.add('bg-ch-card', 'text-white');
+        activeTab.classList.remove('text-ch-muted');
+      }
+      if (mode === 'all') {
+        panel3c.classList.remove('hidden');
+        panelSwot.classList.remove('hidden');
+      } else if (mode === '3c-pest') {
+        panel3c.classList.remove('hidden');
+        panelSwot.classList.add('hidden');
+      } else if (mode === 'swot-vrio') {
+        panel3c.classList.add('hidden');
+        panelSwot.classList.remove('hidden');
+      }
+    }
+
+    const simCustomers = document.getElementById('sim-customers');
+    const simSetup = document.getElementById('sim-setup');
+    const simArr = document.getElementById('sim-arr');
+    const simCost = document.getElementById('sim-cost');
+
+    function updateSimulator() {
+      const customers = parseFloat(simCustomers.value);
+      const setup = parseFloat(simSetup.value);
+      const arr = parseFloat(simArr.value);
+      const cost = parseFloat(simCost.value);
+
+      document.getElementById('val-customers').textContent = customers;
+      document.getElementById('val-setup').textContent = setup;
+      document.getElementById('val-arr').textContent = arr.toFixed(1);
+      document.getElementById('val-cost').textContent = cost;
+
+      const recurringRev = customers * arr;
+      const totalRev = customers * (setup + arr);
+      const diff = totalRev - cost;
+      const unitRev = setup + arr;
+      const bep = unitRev > 0 ? (cost / unitRev).toFixed(1) : '-';
+
+      document.getElementById('res-revenue').textContent = totalRev.toFixed(0);
+      document.getElementById('res-recurring').textContent = recurringRev.toFixed(0);
+      document.getElementById('res-bep').textContent = bep + '개사';
+
+      const profitEl = document.getElementById('res-profit');
+      const profitBox = document.getElementById('res-profit-box');
+      if (diff >= 0) {
+        profitEl.textContent = `+${diff.toFixed(0)}억`;
+        profitEl.className = 'text-xl font-bold text-ch-emerald mt-0.5';
+        profitBox.className = 'bg-ch-canvas rounded-[8px] p-3 border border-ch-emerald';
+      } else {
+        profitEl.textContent = `${diff.toFixed(0)}억`;
+        profitEl.className = 'text-xl font-bold text-ch-rose mt-0.5';
+        profitBox.className = 'bg-ch-canvas rounded-[8px] p-3 border border-ch-rose';
+      }
+    }
+
+    function resetSimulator() {
+      simCustomers.value = 20;
+      simSetup.value = 5;
+      simArr.value = 1;
+      simCost.value = 80;
+      updateSimulator();
+    }
+
+    [simCustomers, simSetup, simArr, simCost].forEach(el => {
+      if (el) el.addEventListener('input', updateSimulator);
+    });
+
+    function copyInterviewScript() {
+      const scriptText = document.getElementById('interview-script').innerText;
+      const ta = document.createElement('textarea');
+      ta.value = scriptText;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      const btnText = document.getElementById('copy-btn-text');
+      btnText.textContent = 'COPIED!';
+      setTimeout(() => btnText.textContent = 'COPY SCRIPT', 2000);
+    }
+
+    const chkItems = document.querySelectorAll('.chk-item');
+    const checkProgress = document.getElementById('check-progress');
+    chkItems.forEach(chk => {
+      chk.addEventListener('change', () => {
+        checkProgress.textContent = document.querySelectorAll('.chk-item:checked').length;
+        const lbl = chk.closest('label');
+        if (chk.checked) lbl.classList.add('border-ch-yellow');
+        else lbl.classList.remove('border-ch-yellow');
+      });
+    });
+
+    window.addEventListener('load', () => {
+      Chart.defaults.font.family = "'Inter', 'Pretendard', sans-serif";
+      Chart.defaults.color = '#888888';
+
+      new Chart(document.getElementById('chartSegment'), {
+        type: 'doughnut',
+        data: {
+          labels: ['방산 (75.7%)', 'ICT (24.2%)', '기타 (0.1%)'],
+          datasets: [{
+            data: [75.7, 24.2, 0.1],
+            backgroundColor: ['#faff69', '#3b82f6', '#3a3a3a'],
+            borderWidth: 2,
+            borderColor: '#1a1a1a'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '68%',
+          plugins: { legend: { position: 'bottom', labels: { color: '#cccccc', boxWidth: 10, font: { size: 11 } } } }
+        }
+      });
+
+      new Chart(document.getElementById('chartCustomer'), {
+        type: 'doughnut',
+        data: {
+          labels: ['주요 2곳 (36.30%)', '기타 고객 (63.70%)'],
+          datasets: [
+            {
+              label: '2026 1~9월',
+              data: [36.30, 63.70],
+              backgroundColor: ['#faff69', '#2a2a2a'],
+              borderWidth: 2,
+              borderColor: '#1a1a1a'
+            },
+            {
+              label: '전년 동기',
+              data: [27.83, 72.17],
+              backgroundColor: ['#3b82f6', '#121212'],
+              borderWidth: 2,
+              borderColor: '#1a1a1a'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '52%',
+          plugins: { legend: { position: 'bottom', labels: { color: '#cccccc', boxWidth: 10, font: { size: 11 } } } }
+        }
+      });
+
+      new Chart(document.getElementById('chartBacklog'), {
+        type: 'bar',
+        data: {
+          labels: ['2024말', '2025말', '2026.09말'],
+          datasets: [{
+            label: '수주잔고 (억원)',
+            data: [85572, 96513, 88653],
+            backgroundColor: ['#5a5a5a', '#cccccc', '#faff69'],
+            borderRadius: 6,
+            barThickness: 36
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { min: 70000, grid: { color: '#2a2a2a' }, ticks: { color: '#888888', font: { size: 10 } } },
+            x: { grid: { display: false }, ticks: { color: '#cccccc', font: { size: 11, weight: 'bold' } } }
+          }
+        }
+      });
+
+      new Chart(document.getElementById('chartRadar'), {
+        type: 'radar',
+        data: {
+          labels: ['기술연계(30%)', '시장성장(20%)', '투자효율(15%)', '수익지속(15%)', '차별화(10%)', '리스크(10%)'],
+          datasets: [
+            {
+              label: '1. 디지털트윈 (89)',
+              data: [5, 4, 4, 5, 4, 4],
+              borderColor: '#faff69',
+              backgroundColor: 'rgba(250, 255, 105, 0.2)',
+              borderWidth: 2.5,
+              pointBackgroundColor: '#faff69'
+            },
+            {
+              label: '2. 예지정비 (87)',
+              data: [5, 4, 4, 5, 3, 4],
+              borderColor: '#3b82f6',
+              backgroundColor: 'rgba(59, 130, 246, 0.15)',
+              borderWidth: 2,
+              pointBackgroundColor: '#3b82f6'
+            },
+            {
+              label: '3. 위성데이터 (80)',
+              data: [5, 5, 2, 4, 4, 2],
+              borderColor: '#888888',
+              backgroundColor: 'rgba(136, 136, 136, 0.1)',
+              borderWidth: 1.5,
+              borderDash: [4, 4],
+              pointBackgroundColor: '#888888'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0, max: 5,
+              ticks: { display: false },
+              pointLabels: { color: '#cccccc', font: { size: 10, weight: '600' } },
+              grid: { color: '#2a2a2a' },
+              angleLines: { color: '#2a2a2a' }
+            }
+          },
+          plugins: { legend: { position: 'bottom', labels: { color: '#cccccc', boxWidth: 10, font: { size: 11 } } } }
+        }
+      });
+
+      new Chart(document.getElementById('chartScenario'), {
+        type: 'bar',
+        data: {
+          labels: ['보수 (10사)', '기준 (20사)', '낙관 (30사)'],
+          datasets: [
+            { label: '첫해 매출', data: [60, 120, 180], backgroundColor: '#ffffff', borderRadius: 4 },
+            { label: '총사업비 가정', data: [80, 80, 80], backgroundColor: '#5a5a5a', borderRadius: 4 },
+            { label: '단순 차액', data: [-20, 40, 100], backgroundColor: ['#ef4444', '#faff69', '#22c55e'], borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'bottom', labels: { color: '#cccccc', boxWidth: 10, font: { size: 11 } } } },
+          scales: {
+            y: { grid: { color: '#2a2a2a' }, ticks: { color: '#888888', font: { size: 10 } } },
+            x: { grid: { display: false }, ticks: { color: '#cccccc', font: { size: 11, weight: 'bold' } } }
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>
